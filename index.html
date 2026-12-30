@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Правила для Copilot</title>
+<meta name="description" content="Личные инструкции, бэклог и подтверждение команд для GitHub Copilot в VS Code на Windows.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf2fa);--soft:light-dark(#4a5d75,#a9bbcf);--line:light-dark(#cddae6,#2a3d55);--code:light-dark(#f3f7fa,#101f33);--sky:light-dark(#4fb3e8,#1d5f86);--sky-ink:light-dark(#10223a,#fff);--act:light-dark(#10223a,#eaf2fa);--act-ink:light-dark(#fff,#10223a);--hot:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
+header,main,footer{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+header{background:var(--sky);color:var(--sky-ink)}
+header>*,main>*,footer>*{max-width:1000px;margin-inline:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:600;margin-block:0 12px}
+h2{font-size:26px;line-height:1.2;font-weight:600;margin-block:0 6px}
+p{margin-block:0 12px;max-width:68ch}
+header p{max-width:60ch;margin-left:0}header div{max-width:1000px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px}
+a{color:inherit;text-underline-offset:3px}
+nav a{padding:10px 0;font-weight:600}
+section{margin-bottom:56px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-block:12px}
+code,pre{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:14px}
+code{overflow-wrap:anywhere}
+.step code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:16px;max-height:420px;overflow:auto;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+#settings pre{white-space:pre}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-block:14px}
+button{min-height:44px;padding:0 18px;border:1px solid var(--act);border-radius:8px;background:transparent;color:var(--ink);font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}
+button.main{background:var(--act);color:var(--act-ink)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.soft{color:var(--soft)}
+ol,ul{padding-left:22px;max-width:70ch}li{margin-bottom:8px}
+.note{border-top:3px solid var(--hot);padding-top:14px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:560px){.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>Правила для Copilot в VS Code</h1>
+<div><p>Три файла для Windows. Они задают, как Copilot спрашивает, что согласует с вами и куда записывает отложенные дела. Действуют во всех проектах и не попадают в рабочие репозитории.</p></div>
+<nav><a href="#instructions">1. Инструкции</a><a href="#backlog">2. Бэклог</a><a href="#settings">3. Подтверждение команд</a><a href="#check">Проверка</a></nav>
+</header>
+<main>
+<section id="instructions" data-file="copilot-instructions.md">
+<h2>1. Личные инструкции</h2>
+<p>Как задавать вопросы, что нельзя делать без согласия и как записывать решения.</p>
+<p class="soft">Откройте файл командой в терминале VS Code (PowerShell), вставьте текст и сохраните. Папку VS Code создаст сам.</p>
+<div class="step"><code>code "$HOME\.copilot\copilot-instructions.md"</code><button data-cmd>Скопировать команду</button></div>
+<div class="bar"><button class="main" data-copy>Скопировать файл</button><a data-raw>Скачать</a></div>
+<pre tabindex="0" aria-label="Текст copilot-instructions.md">Загрузка…</pre>
+</section>
+<section id="backlog" data-file="skills/backlog/SKILL.md">
+<h2>2. Скилл бэклога</h2>
+<p>После установки пишите в чате <code>/backlog</code> или «запиши в бэклог».</p>
+<div class="step"><code>code "$HOME\.copilot\skills\backlog\SKILL.md"</code><button data-cmd>Скопировать команду</button></div>
+<div class="bar"><button class="main" data-copy>Скопировать файл</button><a data-raw>Скачать</a></div>
+<pre tabindex="0" aria-label="Текст SKILL.md">Загрузка…</pre>
+</section>
+<section id="settings" data-file="settings-fragment.json">
+<h2>3. Подтверждение команд</h2>
+<p>Copilot спросит перед <code>git push</code>, <code>terraform apply</code>, <code>gh pr</code>, <code>curl</code> и любой командой <code>aws</code>, <code>az</code> или <code>kubectl</code>.</p>
+<ol>
+<li>Нажмите Ctrl+Shift+P и выберите <b>Preferences: Open User Settings (JSON)</b>.</li>
+<li>Если там уже есть настройки, поставьте запятую после последней и вставьте текст без внешних скобок. Если файл пуст, вставьте его целиком.</li>
+<li>Если <code>chat.tools.terminal.autoApprove</code> или <code>chat.defaultConfiguration</code> уже есть, объедините их содержимое. Два одинаковых ключа оставлять нельзя.</li>
+</ol>
+<div class="bar"><button class="main" data-copy="inner">Скопировать без внешних скобок</button><button data-copy>Скопировать целиком</button><a data-raw>Скачать</a></div>
+<pre tabindex="0" aria-label="Текст settings-fragment.json">Загрузка…</pre>
+</section>
+<section id="check">
+<h2>Проверка</h2>
+<ol>
+<li>В чате выберите <b>Session Target → Copilot</b> и <b>Manual permissions</b>.</li>
+<li>Выполните <b>Chat: Open Customizations</b>. В списке должны быть инструкция и скилл <code>backlog</code>.</li>
+<li>В новом чате попросите выполнить <code>git push --dry-run</code>. Copilot должен спросить разрешения. Нажмите <b>Skip</b>.</li>
+</ol>
+<div class="note">
+<h2>Что учесть</h2>
+<ul>
+<li>Это предохранитель, а не песочница: содержимое скриптов Copilot не проверяет. Режим <b>Allow all</b> пропускает обычные подтверждения.</li>
+<li>Если в Session Target есть только <b>Local</b>, вставьте инструкции через <b>Open Customizations → Instructions</b>.</li>
+<li>Политики компании могут запретить часть настроек, а VDI может очищать профиль при выходе. Это лучше уточнить у IT.</li>
+</ul>
+</div>
+</section>
+</main>
+<footer><p class="soft">Исходники: <a href="https://github.com/YaroTanko/copilot-rules">github.com/YaroTanko/copilot-rules</a>. Сверено с документацией VS Code в декабре 2026 года.</p></footer>
+<div id="status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>
+{
+const status=document.getElementById('status');
+const put=async t=>{
+  try{await navigator.clipboard.writeText(t);return true}catch{}
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok;
+};
+const wire=(b,get)=>{const label=b.textContent;let timer;b.addEventListener('click',async()=>{
+  const ok=await put(get());b.textContent=ok?'Скопировано':'Не вышло, выделите текст';status.textContent=b.textContent;
+  clearTimeout(timer);timer=setTimeout(()=>{b.textContent=label;status.textContent=''},2000)})};
+for(const b of document.querySelectorAll('[data-cmd]'))wire(b,()=>b.previousElementSibling.textContent);
+for(const s of document.querySelectorAll('[data-file]')){
+  const pre=s.querySelector('pre'),raw=s.querySelector('[data-raw]'),btns=[...s.querySelectorAll('[data-copy]')];
+  raw.href=s.dataset.file;raw.download=s.dataset.file.split('/').pop();
+  for(const b of btns)b.disabled=true;
+  fetch(s.dataset.file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    pre.textContent=t;
+    for(const b of btns){b.disabled=false;wire(b,()=>b.dataset.copy==='inner'?t.trim().replace(/^\{\r?\n/,'').replace(/\r?\n\}$/,'')+'\n':t)}
+  }).catch(()=>{pre.textContent='Файл не загрузился. Откройте его по ссылке «Скачать» или в репозитории.'});
+}
+}
+</script>
+</body>
+</html>

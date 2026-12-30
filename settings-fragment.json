@@ -1,0 +1,15 @@
+{
+  "chat.defaultConfiguration": {
+    "approvals": "manual"
+  },
+  "chat.tools.terminal.autoApprove": {
+    "/\\bgit(\\.exe)?\\s+(-\\S+\\s+(\\S+\\s+)?)*push\\b/i": { "approve": false, "matchCommandLine": true },
+    "/\\b(terraform|tofu|terragrunt)(\\.exe)?\\s.*\\b(apply|destroy|import|taint|untaint|state|force-unlock)\\b/i": { "approve": false, "matchCommandLine": true },
+    "/\\baws(\\.exe|\\.cmd)?\\s/i": { "approve": false, "matchCommandLine": true },
+    "/\\baz(\\.cmd)?\\s/i": { "approve": false, "matchCommandLine": true },
+    "/\\bkubectl(\\.exe)?\\s/i": { "approve": false, "matchCommandLine": true },
+    "/\\b(gh|glab)(\\.exe)?\\s+(pr|mr|issue|release|repo|api|workflow|secret)\\b/i": { "approve": false, "matchCommandLine": true },
+    "/\\b(jira|acli)(\\.exe)?\\s/i": { "approve": false, "matchCommandLine": true },
+    "/\\b(curl|wget|iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\\b/i": { "approve": false, "matchCommandLine": true }
+  }
+}
