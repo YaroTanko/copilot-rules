@@ -1,6 +1,6 @@
 ---
 name: backlog
-description: Record, list and work deferred items of a repository, one file per item, kept outside Git in the user's home folder. Use when the user says "backlog", "бэклог", "в бэклог", "запиши на потом", "что в бэклоге", "add to backlog", "check backlog", or when work turns up something real that is not being done now, including a decision never to do it.
+description: Record, list and work deferred items of a repository, one file per item, kept outside Git in the user's home folder. Use when the user says "backlog", "бэклог", "в бэклог", "запиши на потом", "что в бэклоге", "беклог", "запиши в беклог", "що в беклозі", "add to backlog", "check backlog", or when work turns up something real that is not being done now, including a decision never to do it.
 argument-hint: "[slug]"
 ---
 

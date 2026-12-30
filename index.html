@@ -36,6 +36,7 @@ button:disabled{opacity:.5;cursor:default}
 ol,ul{padding-left:22px;max-width:70ch}li{margin-bottom:8px}
 html[data-show=wsl] [data-os=win],html[data-show=win] [data-os=wsl]{display:none}
 fieldset{border:0;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.lang{margin:0 0 28px}
 legend{padding:0;margin-bottom:8px;font-weight:600}
 fieldset label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:8px;cursor:pointer}
 fieldset label:has(:checked){background:var(--act);color:var(--act-ink)}
@@ -49,96 +50,223 @@ footer{border-top:1px solid var(--line)}
 </head>
 <body>
 <header>
-<h1>Правила для Copilot в VS Code</h1>
-<div><p>Файлы для Windows и для WSL. Они задают, как Copilot спрашивает, что согласует с вами и куда записывает отложенные дела. Действуют во всех проектах и не попадают в рабочие репозитории.</p></div>
-<fieldset><legend>Где открыт проект</legend>
-<label for="os-wsl"><input type="radio" name="os" id="os-wsl" value="wsl" checked>В WSL</label>
-<label for="os-win"><input type="radio" name="os" id="os-win" value="win">В Windows</label></fieldset>
-<nav><a href="#instructions">1. Инструкции</a><a href="#backlog">2. Бэклог</a><a href="#settings">3. Подтверждение команд</a><a href="#check">Проверка</a></nav>
+<fieldset class="lang" aria-label="Language / Язык / Мова">
+<label for="lang-en" lang="en"><input type="radio" name="lang" id="lang-en" value="en">English</label>
+<label for="lang-ru" lang="ru"><input type="radio" name="lang" id="lang-ru" value="ru" checked>Русский</label>
+<label for="lang-uk" lang="uk"><input type="radio" name="lang" id="lang-uk" value="uk">Українська</label></fieldset>
+<h1 data-t="t0">Правила для Copilot в VS Code</h1>
+<div><p data-t="t1">Файлы для Windows и для WSL. Они задают, как Copilot спрашивает, что согласует с вами и куда записывает отложенные дела. Действуют во всех проектах и не попадают в рабочие репозитории.</p></div>
+<fieldset><legend data-t="t2">Где открыт проект</legend>
+<label for="os-wsl"><input type="radio" name="os" id="os-wsl" value="wsl" checked><span data-t="t3">В WSL</span></label>
+<label for="os-win"><input type="radio" name="os" id="os-win" value="win"><span data-t="t4">В Windows</span></label></fieldset>
+<nav><a href="#instructions" data-t="t5">1. Инструкции</a><a href="#backlog" data-t="t6">2. Бэклог</a><a href="#settings" data-t="t7">3. Подтверждение команд</a><a href="#check" data-t="t8">Проверка</a></nav>
 </header>
 <main>
-<div data-os="wsl"><p>В окне VS Code слева внизу должно быть написано <b>WSL</b>. Файлы лежат в домашней папке Linux: папку Windows Copilot внутри WSL не видит. Команды ниже только создают папку и открывают пустой файл, вставить текст нужно вручную.</p></div>
+<div data-os="wsl"><p data-t="t9">В окне VS Code слева внизу должно быть написано <b>WSL</b>. Файлы лежат в домашней папке Linux: папку Windows Copilot внутри WSL не видит. Команды ниже только создают папку и открывают пустой файл, вставить текст нужно вручную.</p></div>
 <section id="instructions" data-file="copilot-instructions.md">
-<h2>1. Личные инструкции</h2>
-<p>Как задавать вопросы, что нельзя делать без согласия и как записывать решения.</p>
-<p class="soft">Откройте файл командой в терминале VS Code<span data-os="win"> (PowerShell)</span>, вставьте текст и сохраните.</p>
-<div class="step" data-os="win"><code>code "$HOME\.copilot\copilot-instructions.md"</code><button data-cmd>Скопировать команду</button></div>
-<div class="step" data-os="wsl"><code>mkdir -p ~/.copilot &amp;&amp; code ~/.copilot/copilot-instructions.md</code><button data-cmd>Скопировать команду</button></div>
-<div class="bar"><button class="main" data-copy>Скопировать файл</button></div>
+<h2 data-t="t10">1. Личные инструкции</h2>
+<p data-t="t11">Как задавать вопросы, что нельзя делать без согласия и как записывать решения.</p>
+<p class="soft" data-t="t12">Откройте файл командой в терминале VS Code<span data-os="win"> (PowerShell)</span>, вставьте текст и сохраните.</p>
+<div class="step" data-os="win"><code>code "$HOME\.copilot\copilot-instructions.md"</code><button data-cmd data-t="t13">Скопировать команду</button></div>
+<div class="step" data-os="wsl"><code>mkdir -p ~/.copilot &amp;&amp; code ~/.copilot/copilot-instructions.md</code><button data-cmd data-t="t13">Скопировать команду</button></div>
+<div class="bar"><button class="main" data-copy data-t="t14">Скопировать файл</button></div>
 <pre tabindex="0" aria-label="Текст copilot-instructions.md">Загрузка…</pre>
 </section>
 <section id="backlog" data-file="skills/backlog/SKILL.md">
-<h2>2. Скилл бэклога</h2>
-<p>После установки пишите в чате <code>/backlog</code> или «запиши в бэклог».</p>
-<div class="step" data-os="win"><code>code "$HOME\.copilot\skills\backlog\SKILL.md"</code><button data-cmd>Скопировать команду</button></div>
-<div class="step" data-os="wsl"><code>mkdir -p ~/.copilot/skills/backlog &amp;&amp; code ~/.copilot/skills/backlog/SKILL.md</code><button data-cmd>Скопировать команду</button></div>
-<div class="bar"><button class="main" data-copy>Скопировать файл</button></div>
+<h2 data-t="t15">2. Скилл бэклога</h2>
+<p data-t="t16">После установки пишите в чате <code>/backlog</code> или «запиши в бэклог».</p>
+<div class="step" data-os="win"><code>code "$HOME\.copilot\skills\backlog\SKILL.md"</code><button data-cmd data-t="t13">Скопировать команду</button></div>
+<div class="step" data-os="wsl"><code>mkdir -p ~/.copilot/skills/backlog &amp;&amp; code ~/.copilot/skills/backlog/SKILL.md</code><button data-cmd data-t="t13">Скопировать команду</button></div>
+<div class="bar"><button class="main" data-copy data-t="t14">Скопировать файл</button></div>
 <pre tabindex="0" aria-label="Текст SKILL.md">Загрузка…</pre>
 </section>
 <section id="settings">
 <div data-os="win" data-file="settings-fragment.json">
-<h2>3. Подтверждение команд</h2>
-<p>Copilot спросит перед <code>git push</code>, <code>terraform apply</code>, <code>gh pr</code>, <code>curl</code> и любой командой <code>aws</code>, <code>az</code> или <code>kubectl</code>.</p>
+<h2 data-t="t7">3. Подтверждение команд</h2>
+<p data-t="t17">Copilot спросит перед <code>git push</code>, <code>terraform apply</code>, <code>gh pr</code>, <code>curl</code> и любой командой <code>aws</code>, <code>az</code> или <code>kubectl</code>.</p>
 <ol>
-<li>Нажмите Ctrl+Shift+P и выберите <b>Preferences: Open User Settings (JSON)</b>.</li>
-<li>Если там уже есть настройки, поставьте запятую после последней и вставьте текст без внешних скобок. Если файл пуст, вставьте его целиком.</li>
-<li>Если <code>chat.tools.terminal.autoApprove</code> или <code>chat.defaultConfiguration</code> уже есть, объедините их содержимое. Два одинаковых ключа оставлять нельзя.</li>
+<li data-t="t18">Нажмите Ctrl+Shift+P и выберите <b>Preferences: Open User Settings (JSON)</b>.</li>
+<li data-t="t19">Если там уже есть настройки, поставьте запятую после последней и вставьте текст без внешних скобок. Если файл пуст, вставьте его целиком.</li>
+<li data-t="t20">Если <code>chat.tools.terminal.autoApprove</code> или <code>chat.defaultConfiguration</code> уже есть, объедините их содержимое. Два одинаковых ключа оставлять нельзя.</li>
 </ol>
-<div class="bar"><button class="main" data-copy="inner">Скопировать без внешних скобок</button><button data-copy>Скопировать целиком</button></div>
+<div class="bar"><button class="main" data-copy="inner" data-t="t21">Скопировать без внешних скобок</button><button data-copy data-t="t22">Скопировать целиком</button></div>
 <pre tabindex="0" aria-label="Текст settings-fragment.json">Загрузка…</pre>
 </div>
 <div data-os="wsl">
-<h2>3. Подтверждение команд</h2>
-<p>Правила из настроек Windows на Copilot внутри WSL не действуют. Их заменяет hook: небольшой скрипт, который Copilot запускает перед каждой командой. Он спросит перед теми же командами: <code>git push</code>, <code>terraform apply</code>, <code>gh pr</code>, <code>curl</code>, <code>aws</code>, <code>az</code>, <code>kubectl</code>.</p>
-<p>Нужен <code>python3</code>. Без него Copilot будет отклонять все команды терминала. Проверьте: <code>python3 --version</code>.</p>
+<h2 data-t="t7">3. Подтверждение команд</h2>
+<p data-t="t23">Правила из настроек Windows на Copilot внутри WSL не действуют. Их заменяет hook: небольшой скрипт, который Copilot запускает перед каждой командой. Он спросит перед теми же командами: <code>git push</code>, <code>terraform apply</code>, <code>gh pr</code>, <code>curl</code>, <code>aws</code>, <code>az</code>, <code>kubectl</code>.</p>
+<p data-t="t24">Нужен <code>python3</code>. Без него Copilot будет отклонять все команды терминала. Проверьте: <code>python3 --version</code>.</p>
 <div data-file="hooks/command_guard.py">
-<h3>Сначала скрипт</h3>
-<p>Он решает, о какой команде спросить.</p>
-<div class="step"><code>mkdir -p ~/.copilot/hooks &amp;&amp; code ~/.copilot/hooks/command_guard.py</code><button data-cmd>Скопировать команду</button></div>
-<div class="bar"><button class="main" data-copy>Скопировать файл</button></div>
+<h3 data-t="t25">Сначала скрипт</h3>
+<p data-t="t26">Он решает, о какой команде спросить.</p>
+<div class="step"><code>mkdir -p ~/.copilot/hooks &amp;&amp; code ~/.copilot/hooks/command_guard.py</code><button data-cmd data-t="t13">Скопировать команду</button></div>
+<div class="bar"><button class="main" data-copy data-t="t14">Скопировать файл</button></div>
 <pre tabindex="0" aria-label="Текст hooks/command_guard.py">Загрузка…</pre>
 </div>
 <div data-file="hooks/command-guard.json">
-<h3>Затем настройка</h3>
-<p>Она включает скрипт, поэтому добавляйте её второй.</p>
-<div class="step"><code>mkdir -p ~/.copilot/hooks &amp;&amp; code ~/.copilot/hooks/command-guard.json</code><button data-cmd>Скопировать команду</button></div>
-<div class="bar"><button class="main" data-copy>Скопировать файл</button></div>
+<h3 data-t="t27">Затем настройка</h3>
+<p data-t="t28">Она включает скрипт, поэтому добавляйте её второй.</p>
+<div class="step"><code>mkdir -p ~/.copilot/hooks &amp;&amp; code ~/.copilot/hooks/command-guard.json</code><button data-cmd data-t="t13">Скопировать команду</button></div>
+<div class="bar"><button class="main" data-copy data-t="t14">Скопировать файл</button></div>
 <pre tabindex="0" aria-label="Текст hooks/command-guard.json">Загрузка…</pre>
 </div>
 </div>
 </section>
 <section id="check">
-<h2>Проверка</h2>
+<h2 data-t="t8">Проверка</h2>
 <ol>
-<li>В чате выберите <b>Session Target → Copilot</b> и <b>Manual permissions</b>.</li>
-<li>Выполните <b>Chat: Open Customizations</b>. В списке должны быть инструкция и скилл <code>backlog</code>.</li>
-<li data-os="wsl">Там же на вкладке <b>Hooks</b> должен быть <code>preToolUse</code> без отметки <b>Won’t run</b>.</li>
-<li>В новом чате попросите выполнить <code>git push --dry-run</code>. Copilot должен спросить разрешения. Нажмите <b>Skip</b>.</li>
+<li data-t="t29">В чате выберите <b>Session Target → Copilot</b> и <b>Manual permissions</b>.</li>
+<li data-t="t30">Выполните <b>Chat: Open Customizations</b>. В списке должны быть инструкция и скилл <code>backlog</code>.</li>
+<li data-os="wsl" data-t="t31">Там же на вкладке <b>Hooks</b> должен быть <code>preToolUse</code> без отметки <b>Won’t run</b>.</li>
+<li data-t="t32">В новом чате попросите выполнить <code>git push --dry-run</code>. Copilot должен спросить разрешения. Нажмите <b>Skip</b>.</li>
 </ol>
 <div class="note">
-<h2>Что учесть</h2>
+<h2 data-t="t33">Что учесть</h2>
 <ul>
-<li>Это предохранитель, а не песочница: содержимое скриптов Copilot не проверяет. <span data-os="win">Режим <b>Allow all</b> пропускает обычные подтверждения.</span><span data-os="wsl">В режиме <b>Autopilot</b> такие команды отклоняются без вопроса.</span></li>
-<li>Если в Session Target есть только <b>Local</b>, вставьте инструкции через <b>Open Customizations → Instructions</b>. <span data-os="wsl">Hook рассчитан только на режим <b>Copilot</b>.</span></li>
-<li data-os="wsl">Чтобы выключить hook, удалите <code>~/.copilot/hooks/command-guard.json</code>.</li>
-<li>Политики компании могут запретить часть настроек, а VDI может очищать профиль при выходе. Это лучше уточнить у IT.</li>
+<li data-t="t34">Это предохранитель, а не песочница: содержимое скриптов Copilot не проверяет. <span data-os="win">Режим <b>Allow all</b> пропускает обычные подтверждения.</span><span data-os="wsl">В режиме <b>Autopilot</b> такие команды отклоняются без вопроса.</span></li>
+<li data-t="t35">Если в Session Target есть только <b>Local</b>, вставьте инструкции через <b>Open Customizations → Instructions</b>. <span data-os="wsl">Hook рассчитан только на режим <b>Copilot</b>.</span></li>
+<li data-os="wsl" data-t="t36">Чтобы выключить hook, удалите <code>~/.copilot/hooks/command-guard.json</code>.</li>
+<li data-t="t37">Политики компании могут запретить часть настроек, а VDI может очищать профиль при выходе. Это лучше уточнить у IT.</li>
 </ul>
 </div>
 </section>
 </main>
-<footer><p class="soft">Исходники: <a href="https://github.com/YaroTanko/copilot-rules">github.com/YaroTanko/copilot-rules</a>. Сверено с документацией VS Code в декабре 2026 года.</p></footer>
+<footer><p class="soft"><span data-t="t38">Исходники:</span> <a href="https://github.com/YaroTanko/copilot-rules">github.com/YaroTanko/copilot-rules</a>. <span data-t="t39">Сверено с документацией VS Code в декабре 2026 года.</span></p></footer>
 <div id="status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <script>
 {
 const status=document.getElementById('status');
+const L={
+ "ru": {
+  "title": "Правила для Copilot",
+  "desc": "Личные инструкции, бэклог и подтверждение команд для GitHub Copilot в VS Code на Windows и в WSL.",
+  "copied": "Скопировано",
+  "failed": "Не вышло, выделите текст",
+  "loading": "Загрузка…",
+  "error": "Файл не загрузился. Обновите страницу.",
+  "text": "Текст"
+ },
+ "en": {
+  "title": "Copilot rules",
+  "desc": "Personal instructions, a backlog and command approval for GitHub Copilot in VS Code on Windows and in WSL.",
+  "copied": "Copied",
+  "failed": "Copy failed, select the text",
+  "loading": "Loading…",
+  "error": "The file did not load. Refresh the page.",
+  "text": "Text of",
+  "t0": "Copilot rules for VS Code",
+  "t1": "Files for Windows and for WSL. They set how Copilot asks questions, what it needs your approval for and where it records deferred work. They apply to all projects and stay out of your work repositories.",
+  "t2": "Where is your project open?",
+  "t9": "The bottom-left corner of the VS Code window must say <b>WSL<\/b>. The files live in your Linux home folder: Copilot inside WSL does not see the Windows folder. The commands below only create a folder and open an empty file; you paste the text yourself.",
+  "t10": "1. Personal instructions",
+  "t11": "How to ask questions, what must not be done without approval and how to record decisions.",
+  "t12": "Open the file with this command in the VS Code terminal<span data-os=\"win\"> (PowerShell)<\/span>, paste the text and save.",
+  "t13": "Copy command",
+  "t14": "Copy file",
+  "t15": "2. Backlog skill",
+  "t16": "Once it is in place, type <code>/backlog<\/code> or “add to backlog” in chat.",
+  "t7": "3. Command approval",
+  "t17": "Copilot will ask before <code>git push<\/code>, <code>terraform apply<\/code>, <code>gh pr<\/code>, <code>curl<\/code> and any <code>aws<\/code>, <code>az<\/code> or <code>kubectl<\/code> command.",
+  "t18": "Press Ctrl+Shift+P and choose <b>Preferences: Open User Settings (JSON)<\/b>.",
+  "t19": "If the file already has settings, add a comma after the last one and paste the text without the outer braces. If the file is empty, paste all of it.",
+  "t20": "If <code>chat.tools.terminal.autoApprove<\/code> or <code>chat.defaultConfiguration<\/code> is already there, merge the contents. Do not leave two identical keys.",
+  "t21": "Copy without outer braces",
+  "t22": "Copy all",
+  "t23": "Approval rules from the Windows settings do not apply to Copilot inside WSL. A hook replaces them: a small script that Copilot runs before every command. It asks before the same commands: <code>git push<\/code>, <code>terraform apply<\/code>, <code>gh pr<\/code>, <code>curl<\/code>, <code>aws<\/code>, <code>az<\/code>, <code>kubectl<\/code>.",
+  "t24": "It needs <code>python3<\/code>. Without it Copilot will deny every terminal command. Check with <code>python3 --version<\/code>.",
+  "t25": "First, the script",
+  "t26": "It decides which commands to ask about.",
+  "t27": "Then, the configuration",
+  "t28": "It turns the script on, so add it second.",
+  "t8": "Check",
+  "t29": "In chat, select <b>Session Target → Copilot<\/b> and <b>Manual permissions<\/b>.",
+  "t30": "Run <b>Chat: Open Customizations<\/b>. The list must show the instructions and the <code>backlog<\/code> skill.",
+  "t31": "In the same place, the <b>Hooks<\/b> tab must show <code>preToolUse<\/code> without a <b>Won’t run<\/b> badge.",
+  "t32": "In a new chat, ask it to run <code>git push --dry-run<\/code>. Copilot must ask for permission. Choose <b>Skip<\/b>.",
+  "t33": "Keep in mind",
+  "t34": "This is a safety catch, not a sandbox: Copilot does not check what is inside scripts. <span data-os=\"win\"><b>Allow all<\/b> skips ordinary confirmations.<\/span><span data-os=\"wsl\">In <b>Autopilot<\/b> mode these commands are denied without asking.<\/span>",
+  "t35": "If Session Target offers only <b>Local<\/b>, paste the instructions through <b>Open Customizations → Instructions<\/b>. <span data-os=\"wsl\">The hook is made for <b>Copilot<\/b> mode only.<\/span>",
+  "t36": "To turn the hook off, delete <code>~/.copilot/hooks/command-guard.json<\/code>.",
+  "t37": "Company policy may block some of these settings, and a VDI may clear your profile when you sign out. Check with IT.",
+  "t5": "1. Instructions",
+  "t6": "2. Backlog",
+  "t3": "In WSL",
+  "t4": "In Windows",
+  "t38": "Source:",
+  "t39": "Checked against the VS Code documentation in December 2026."
+ },
+ "uk": {
+  "title": "Правила для Copilot",
+  "desc": "Особисті інструкції, беклог і підтвердження команд для GitHub Copilot у VS Code на Windows і у WSL.",
+  "copied": "Скопійовано",
+  "failed": "Не вдалося, виділіть текст",
+  "loading": "Завантаження…",
+  "error": "Файл не завантажився. Оновіть сторінку.",
+  "text": "Текст",
+  "t0": "Правила для Copilot у VS Code",
+  "t1": "Файли для Windows і для WSL. Вони визначають, як Copilot ставить запитання, що погоджує з вами і куди записує відкладені справи. Діють у всіх проєктах і не потрапляють у робочі репозиторії.",
+  "t2": "Де відкрито проєкт",
+  "t9": "У вікні VS Code ліворуч унизу має бути написано <b>WSL<\/b>. Файли лежать у домашній папці Linux: папку Windows Copilot усередині WSL не бачить. Команди нижче лише створюють папку й відкривають порожній файл, вставити текст потрібно вручну.",
+  "t10": "1. Особисті інструкції",
+  "t11": "Як ставити запитання, чого не можна робити без згоди та як записувати рішення.",
+  "t12": "Відкрийте файл командою в терміналі VS Code<span data-os=\"win\"> (PowerShell)<\/span>, вставте текст і збережіть.",
+  "t13": "Скопіювати команду",
+  "t14": "Скопіювати файл",
+  "t15": "2. Скіл беклогу",
+  "t16": "Після встановлення пишіть у чаті <code>/backlog<\/code> або «запиши в беклог».",
+  "t7": "3. Підтвердження команд",
+  "t17": "Copilot запитає перед <code>git push<\/code>, <code>terraform apply<\/code>, <code>gh pr<\/code>, <code>curl<\/code> і будь-якою командою <code>aws<\/code>, <code>az<\/code> або <code>kubectl<\/code>.",
+  "t18": "Натисніть Ctrl+Shift+P і виберіть <b>Preferences: Open User Settings (JSON)<\/b>.",
+  "t19": "Якщо там уже є налаштування, поставте кому після останнього і вставте текст без зовнішніх дужок. Якщо файл порожній, вставте його повністю.",
+  "t20": "Якщо <code>chat.tools.terminal.autoApprove<\/code> або <code>chat.defaultConfiguration<\/code> уже є, об’єднайте їхній вміст. Двох однакових ключів залишати не можна.",
+  "t21": "Скопіювати без зовнішніх дужок",
+  "t22": "Скопіювати повністю",
+  "t23": "Правила з налаштувань Windows на Copilot усередині WSL не діють. Їх замінює hook: невеликий скрипт, який Copilot запускає перед кожною командою. Він запитає перед тими самими командами: <code>git push<\/code>, <code>terraform apply<\/code>, <code>gh pr<\/code>, <code>curl<\/code>, <code>aws<\/code>, <code>az<\/code>, <code>kubectl<\/code>.",
+  "t24": "Потрібен <code>python3<\/code>. Без нього Copilot відхилятиме всі команди термінала. Перевірте: <code>python3 --version<\/code>.",
+  "t25": "Спочатку скрипт",
+  "t26": "Він вирішує, про яку команду запитати.",
+  "t27": "Потім налаштування",
+  "t28": "Воно вмикає скрипт, тому додавайте його другим.",
+  "t8": "Перевірка",
+  "t29": "У чаті виберіть <b>Session Target → Copilot<\/b> і <b>Manual permissions<\/b>.",
+  "t30": "Виконайте <b>Chat: Open Customizations<\/b>. У списку мають бути інструкція і скіл <code>backlog<\/code>.",
+  "t31": "Там само на вкладці <b>Hooks<\/b> має бути <code>preToolUse<\/code> без позначки <b>Won’t run<\/b>.",
+  "t32": "У новому чаті попросіть виконати <code>git push --dry-run<\/code>. Copilot має запитати дозволу. Натисніть <b>Skip<\/b>.",
+  "t33": "Що врахувати",
+  "t34": "Це запобіжник, а не пісочниця: вмісту скриптів Copilot не перевіряє. <span data-os=\"win\">Режим <b>Allow all<\/b> пропускає звичайні підтвердження.<\/span><span data-os=\"wsl\">У режимі <b>Autopilot<\/b> такі команди відхиляються без запитання.<\/span>",
+  "t35": "Якщо в Session Target є лише <b>Local<\/b>, вставте інструкції через <b>Open Customizations → Instructions<\/b>. <span data-os=\"wsl\">Hook розрахований лише на режим <b>Copilot<\/b>.<\/span>",
+  "t36": "Щоб вимкнути hook, видаліть <code>~/.copilot/hooks/command-guard.json<\/code>.",
+  "t37": "Політики компанії можуть заборонити частину налаштувань, а VDI може очищати профіль під час виходу. Це краще уточнити в IT.",
+  "t5": "1. Інструкції",
+  "t6": "2. Беклог",
+  "t3": "У WSL",
+  "t4": "У Windows",
+  "t38": "Вихідні файли:",
+  "t39": "Звірено з документацією VS Code у грудні 2026 року."
+ }
+};
+const texts=[...document.querySelectorAll('[data-t]')],pres=[...document.querySelectorAll('[data-file] pre')];
+for(const e of texts)L.ru[e.dataset.t]=e.innerHTML;
+for(const p of pres)p.dataset.state='loading';
+let lang='ru';
+const setLang=v=>{
+  lang=v;const d=L[v];document.documentElement.lang=v;document.title=d.title;
+  document.querySelector('meta[name=description]').content=d.desc;
+  for(const e of texts)e.innerHTML=d[e.dataset.t];
+  for(const p of pres){p.ariaLabel=d.text+' '+p.closest('[data-file]').dataset.file.split('/').pop();if(p.dataset.state)p.textContent=d[p.dataset.state]}
+  document.getElementById('lang-'+v).checked=true;
+};
+let savedLang;try{savedLang=localStorage.getItem('lang')}catch{}
+setLang(L[savedLang]?savedLang:(navigator.languages||[navigator.language]).map(x=>x.slice(0,2)).find(x=>L[x])||'en');
+for(const i of document.querySelectorAll('[name=lang]'))i.addEventListener('change',()=>{setLang(i.value);try{localStorage.setItem('lang',i.value)}catch{}});
 const put=async t=>{
   try{await navigator.clipboard.writeText(t);return true}catch{}
   const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();
   let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok;
 };
-const wire=(b,get)=>{const label=b.textContent;let timer;b.addEventListener('click',async()=>{
-  const ok=await put(get());b.textContent=ok?'Скопировано':'Не вышло, выделите текст';status.textContent=b.textContent;
-  clearTimeout(timer);timer=setTimeout(()=>{b.textContent=label;status.textContent=''},2000)})};
+const wire=(b,get)=>{let timer;b.addEventListener('click',async()=>{
+  const ok=await put(get());b.textContent=ok?L[lang].copied:L[lang].failed;status.textContent=b.textContent;
+  clearTimeout(timer);timer=setTimeout(()=>{b.innerHTML=L[lang][b.dataset.t];status.textContent=''},2000)})};
 for(const b of document.querySelectorAll('[data-cmd]'))wire(b,()=>b.previousElementSibling.textContent);
 const show=v=>{document.documentElement.dataset.show=v;document.getElementById('os-'+v).checked=true};
 let saved;try{saved=localStorage.getItem('os')}catch{}
@@ -148,9 +276,9 @@ for(const s of document.querySelectorAll('[data-file]')){
   const pre=s.querySelector('pre'),btns=[...s.querySelectorAll('[data-copy]')];
   for(const b of btns)b.disabled=true;
   fetch(s.dataset.file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
-    pre.textContent=t;
+    delete pre.dataset.state;pre.textContent=t;
     for(const b of btns){b.disabled=false;wire(b,()=>b.dataset.copy==='inner'?t.trim().replace(/^\{\r?\n/,'').replace(/\r?\n\}$/,'')+'\n':t)}
-  }).catch(()=>{pre.textContent='Файл не загрузился. Обновите страницу.'});
+  }).catch(()=>{pre.dataset.state='error';pre.textContent=L[lang].error});
 }
 }
 </script>
