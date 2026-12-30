@@ -56,24 +56,14 @@ footer{border-top:1px solid var(--line)}
 <nav><a href="#instructions">1. Инструкции</a><a href="#backlog">2. Бэклог</a><a href="#settings">3. Подтверждение команд</a><a href="#check">Проверка</a></nav>
 </header>
 <main>
-<section id="all" data-os="wsl">
-<h2>Установить всё сразу</h2>
-<p>В окне VS Code слева внизу должно быть написано <b>WSL</b>. Откройте терминал и выполните команду. Она скачает четыре файла в домашнюю папку Linux и не тронет те, что уже есть.</p>
-<pre tabindex="0" aria-label="Команда установки">base=https://yarotanko.github.io/copilot-rules
-for f in copilot-instructions.md skills/backlog/SKILL.md hooks/command_guard.py hooks/command-guard.json; do
-  if [ -e ~/.copilot/"$f" ]; then echo "пропущен, уже есть: $f"
-  else curl -fsSL --create-dirs -o ~/.copilot/"$f" "$base/$f" &amp;&amp; echo "установлен: $f"; fi
-done</pre>
-<div class="bar"><button class="main" data-cmd="all">Скопировать команду</button></div>
-<p class="soft">Если сеть не пускает, перенесите файлы по одному, как описано ниже. Файлы из папки Windows Copilot внутри WSL не видит.</p>
-</section>
+<p data-os="wsl">В окне VS Code слева внизу должно быть написано <b>WSL</b>. Файлы лежат в домашней папке Linux: папку Windows Copilot внутри WSL не видит. Команды ниже только создают папку и открывают пустой файл, вставить текст нужно вручную.</p>
 <section id="instructions" data-file="copilot-instructions.md">
 <h2>1. Личные инструкции</h2>
 <p>Как задавать вопросы, что нельзя делать без согласия и как записывать решения.</p>
 <p class="soft">Откройте файл командой в терминале VS Code<span data-os="win"> (PowerShell)</span>, вставьте текст и сохраните.</p>
 <div class="step" data-os="win"><code>code "$HOME\.copilot\copilot-instructions.md"</code><button data-cmd>Скопировать команду</button></div>
 <div class="step" data-os="wsl"><code>mkdir -p ~/.copilot &amp;&amp; code ~/.copilot/copilot-instructions.md</code><button data-cmd>Скопировать команду</button></div>
-<div class="bar"><button class="main" data-copy>Скопировать файл</button><a data-raw>Скачать</a></div>
+<div class="bar"><button class="main" data-copy>Скопировать файл</button></div>
 <pre tabindex="0" aria-label="Текст copilot-instructions.md">Загрузка…</pre>
 </section>
 <section id="backlog" data-file="skills/backlog/SKILL.md">
@@ -81,7 +71,7 @@ done</pre>
 <p>После установки пишите в чате <code>/backlog</code> или «запиши в бэклог».</p>
 <div class="step" data-os="win"><code>code "$HOME\.copilot\skills\backlog\SKILL.md"</code><button data-cmd>Скопировать команду</button></div>
 <div class="step" data-os="wsl"><code>mkdir -p ~/.copilot/skills/backlog &amp;&amp; code ~/.copilot/skills/backlog/SKILL.md</code><button data-cmd>Скопировать команду</button></div>
-<div class="bar"><button class="main" data-copy>Скопировать файл</button><a data-raw>Скачать</a></div>
+<div class="bar"><button class="main" data-copy>Скопировать файл</button></div>
 <pre tabindex="0" aria-label="Текст SKILL.md">Загрузка…</pre>
 </section>
 <section id="settings">
@@ -93,7 +83,7 @@ done</pre>
 <li>Если там уже есть настройки, поставьте запятую после последней и вставьте текст без внешних скобок. Если файл пуст, вставьте его целиком.</li>
 <li>Если <code>chat.tools.terminal.autoApprove</code> или <code>chat.defaultConfiguration</code> уже есть, объедините их содержимое. Два одинаковых ключа оставлять нельзя.</li>
 </ol>
-<div class="bar"><button class="main" data-copy="inner">Скопировать без внешних скобок</button><button data-copy>Скопировать целиком</button><a data-raw>Скачать</a></div>
+<div class="bar"><button class="main" data-copy="inner">Скопировать без внешних скобок</button><button data-copy>Скопировать целиком</button></div>
 <pre tabindex="0" aria-label="Текст settings-fragment.json">Загрузка…</pre>
 </div>
 <div data-os="wsl">
@@ -104,14 +94,14 @@ done</pre>
 <h3>Сначала скрипт</h3>
 <p>Он решает, о какой команде спросить.</p>
 <div class="step"><code>mkdir -p ~/.copilot/hooks &amp;&amp; code ~/.copilot/hooks/command_guard.py</code><button data-cmd>Скопировать команду</button></div>
-<div class="bar"><button class="main" data-copy>Скопировать файл</button><a data-raw>Скачать</a></div>
+<div class="bar"><button class="main" data-copy>Скопировать файл</button></div>
 <pre tabindex="0" aria-label="Текст hooks/command_guard.py">Загрузка…</pre>
 </div>
 <div data-file="hooks/command-guard.json">
 <h3>Затем настройка</h3>
 <p>Она включает скрипт, поэтому добавляйте её второй.</p>
 <div class="step"><code>mkdir -p ~/.copilot/hooks &amp;&amp; code ~/.copilot/hooks/command-guard.json</code><button data-cmd>Скопировать команду</button></div>
-<div class="bar"><button class="main" data-copy>Скопировать файл</button><a data-raw>Скачать</a></div>
+<div class="bar"><button class="main" data-copy>Скопировать файл</button></div>
 <pre tabindex="0" aria-label="Текст hooks/command-guard.json">Загрузка…</pre>
 </div>
 </div>
@@ -148,19 +138,18 @@ const put=async t=>{
 const wire=(b,get)=>{const label=b.textContent;let timer;b.addEventListener('click',async()=>{
   const ok=await put(get());b.textContent=ok?'Скопировано':'Не вышло, выделите текст';status.textContent=b.textContent;
   clearTimeout(timer);timer=setTimeout(()=>{b.textContent=label;status.textContent=''},2000)})};
-for(const b of document.querySelectorAll('[data-cmd]'))wire(b,()=>b.dataset.cmd==='all'?document.querySelector('#all pre').textContent+'\n':b.previousElementSibling.textContent);
+for(const b of document.querySelectorAll('[data-cmd]'))wire(b,()=>b.previousElementSibling.textContent);
 const show=v=>{document.documentElement.dataset.show=v;document.getElementById('os-'+v).checked=true};
 let saved;try{saved=localStorage.getItem('os')}catch{}
 if(saved==='win'||saved==='wsl')show(saved);
 for(const i of document.querySelectorAll('[name=os]'))i.addEventListener('change',()=>{show(i.value);try{localStorage.setItem('os',i.value)}catch{}});
 for(const s of document.querySelectorAll('[data-file]')){
-  const pre=s.querySelector('pre'),raw=s.querySelector('[data-raw]'),btns=[...s.querySelectorAll('[data-copy]')];
-  raw.href=s.dataset.file;raw.download=s.dataset.file.split('/').pop();
+  const pre=s.querySelector('pre'),btns=[...s.querySelectorAll('[data-copy]')];
   for(const b of btns)b.disabled=true;
   fetch(s.dataset.file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
     pre.textContent=t;
     for(const b of btns){b.disabled=false;wire(b,()=>b.dataset.copy==='inner'?t.trim().replace(/^\{\r?\n/,'').replace(/\r?\n\}$/,'')+'\n':t)}
-  }).catch(()=>{pre.textContent='Файл не загрузился. Откройте его по ссылке «Скачать» или в репозитории.'});
+  }).catch(()=>{pre.textContent='Файл не загрузился. Обновите страницу.'});
 }
 }
 </script>
