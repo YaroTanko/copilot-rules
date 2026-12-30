@@ -40,6 +40,7 @@ legend{padding:0;margin-bottom:8px;font-weight:600}
 fieldset label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:8px;cursor:pointer}
 fieldset label:has(:checked){background:var(--act);color:var(--act-ink)}
 input{width:18px;height:18px;margin:0;accent-color:var(--hot)}
+main>div{margin-bottom:28px}
 h3{font-size:18px;margin-block:28px 6px}
 .note{border-top:3px solid var(--hot);padding-top:14px}
 footer{border-top:1px solid var(--line)}
@@ -56,7 +57,7 @@ footer{border-top:1px solid var(--line)}
 <nav><a href="#instructions">1. Инструкции</a><a href="#backlog">2. Бэклог</a><a href="#settings">3. Подтверждение команд</a><a href="#check">Проверка</a></nav>
 </header>
 <main>
-<p data-os="wsl">В окне VS Code слева внизу должно быть написано <b>WSL</b>. Файлы лежат в домашней папке Linux: папку Windows Copilot внутри WSL не видит. Команды ниже только создают папку и открывают пустой файл, вставить текст нужно вручную.</p>
+<div data-os="wsl"><p>В окне VS Code слева внизу должно быть написано <b>WSL</b>. Файлы лежат в домашней папке Linux: папку Windows Copilot внутри WSL не видит. Команды ниже только создают папку и открывают пустой файл, вставить текст нужно вручную.</p></div>
 <section id="instructions" data-file="copilot-instructions.md">
 <h2>1. Личные инструкции</h2>
 <p>Как задавать вопросы, что нельзя делать без согласия и как записывать решения.</p>
