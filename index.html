@@ -36,7 +36,9 @@ button:disabled{opacity:.5;cursor:default}
 ol,ul{padding-left:22px;max-width:70ch}li{margin-bottom:8px}
 html[data-show=wsl] [data-os=win],html[data-show=win] [data-os=wsl]{display:none}
 fieldset{border:0;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-.lang{margin:0 0 28px}
+.lang{display:flex;justify-content:flex-end;margin-top:calc(-1*clamp(16px,2.5vw,40px));margin-bottom:8px}
+.lang button{min-width:44px;padding:0 10px;border:0;border-radius:0;color:inherit;font-weight:400}
+.lang button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 legend{padding:0;margin-bottom:8px;font-weight:600}
 fieldset label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:8px;cursor:pointer}
 fieldset label:has(:checked){background:var(--act);color:var(--act-ink)}
@@ -50,10 +52,7 @@ footer{border-top:1px solid var(--line)}
 </head>
 <body>
 <header>
-<fieldset class="lang" aria-label="Language / Язык / Мова">
-<label for="lang-en" lang="en"><input type="radio" name="lang" id="lang-en" value="en">English</label>
-<label for="lang-ru" lang="ru"><input type="radio" name="lang" id="lang-ru" value="ru" checked>Русский</label>
-<label for="lang-uk" lang="uk"><input type="radio" name="lang" id="lang-uk" value="uk">Українська</label></fieldset>
+<div class="lang" role="group" aria-label="Language / Язык / Мова"><button id="lang-en" value="en" lang="en" aria-label="EN, English">EN</button><button id="lang-ru" value="ru" lang="ru" aria-label="RU, Русский">RU</button><button id="lang-uk" value="uk" lang="uk" aria-label="UA, Українська">UA</button></div>
 <h1 data-t="t0">Правила для Copilot в VS Code</h1>
 <div><p data-t="t1">Файлы для Windows и для WSL. Они задают, как Copilot спрашивает, что согласует с вами и куда записывает отложенные дела. Действуют во всех проектах и не попадают в рабочие репозитории.</p></div>
 <fieldset><legend data-t="t2">Где открыт проект</legend>
@@ -254,11 +253,11 @@ const setLang=v=>{
   document.querySelector('meta[name=description]').content=d.desc;
   for(const e of texts)e.innerHTML=d[e.dataset.t];
   for(const p of pres){p.ariaLabel=d.text+' '+p.closest('[data-file]').dataset.file.split('/').pop();if(p.dataset.state)p.textContent=d[p.dataset.state]}
-  document.getElementById('lang-'+v).checked=true;
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.value===v);
 };
 let savedLang;try{savedLang=localStorage.getItem('lang')}catch{}
 setLang(L[savedLang]?savedLang:(navigator.languages||[navigator.language]).map(x=>x.slice(0,2)).find(x=>L[x])||'en');
-for(const i of document.querySelectorAll('[name=lang]'))i.addEventListener('change',()=>{setLang(i.value);try{localStorage.setItem('lang',i.value)}catch{}});
+for(const i of document.querySelectorAll('.lang button'))i.addEventListener('click',()=>{setLang(i.value);try{localStorage.setItem('lang',i.value)}catch{}});
 const put=async t=>{
   try{await navigator.clipboard.writeText(t);return true}catch{}
   const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();
