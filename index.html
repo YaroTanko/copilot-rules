@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-show="wsl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Правила для Copilot</title>
-<meta name="description" content="Личные инструкции, бэклог и подтверждение команд для GitHub Copilot в VS Code на Windows.">
+<meta name="description" content="Личные инструкции, бэклог и подтверждение команд для GitHub Copilot в VS Code на Windows и в WSL.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf2fa);--soft:light-dark(#4a5d75,#a9bbcf);--line:light-dark(#cddae6,#2a3d55);--code:light-dark(#f3f7fa,#101f33);--sky:light-dark(#4fb3e8,#1d5f86);--sky-ink:light-dark(#10223a,#fff);--act:light-dark(#10223a,#eaf2fa);--act-ink:light-dark(#fff,#10223a);--hot:#ff7a1a}
 *{box-sizing:border-box;min-width:0}
@@ -34,6 +34,13 @@ button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .soft{color:var(--soft)}
 ol,ul{padding-left:22px;max-width:70ch}li{margin-bottom:8px}
+html[data-show=wsl] [data-os=win],html[data-show=win] [data-os=wsl]{display:none}
+fieldset{border:0;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+legend{padding:0;margin-bottom:8px;font-weight:600}
+fieldset label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:8px;cursor:pointer}
+fieldset label:has(:checked){background:var(--act);color:var(--act-ink)}
+input{width:18px;height:18px;margin:0;accent-color:var(--hot)}
+h3{font-size:18px;margin-block:28px 6px}
 .note{border-top:3px solid var(--hot);padding-top:14px}
 footer{border-top:1px solid var(--line)}
 @media(max-width:560px){.step{grid-template-columns:minmax(0,1fr)}}
@@ -42,26 +49,43 @@ footer{border-top:1px solid var(--line)}
 <body>
 <header>
 <h1>Правила для Copilot в VS Code</h1>
-<div><p>Три файла для Windows. Они задают, как Copilot спрашивает, что согласует с вами и куда записывает отложенные дела. Действуют во всех проектах и не попадают в рабочие репозитории.</p></div>
+<div><p>Файлы для Windows и для WSL. Они задают, как Copilot спрашивает, что согласует с вами и куда записывает отложенные дела. Действуют во всех проектах и не попадают в рабочие репозитории.</p></div>
+<fieldset><legend>Где открыт проект</legend>
+<label for="os-wsl"><input type="radio" name="os" id="os-wsl" value="wsl" checked>В WSL</label>
+<label for="os-win"><input type="radio" name="os" id="os-win" value="win">В Windows</label></fieldset>
 <nav><a href="#instructions">1. Инструкции</a><a href="#backlog">2. Бэклог</a><a href="#settings">3. Подтверждение команд</a><a href="#check">Проверка</a></nav>
 </header>
 <main>
+<section id="all" data-os="wsl">
+<h2>Установить всё сразу</h2>
+<p>В окне VS Code слева внизу должно быть написано <b>WSL</b>. Откройте терминал и выполните команду. Она скачает четыре файла в домашнюю папку Linux и не тронет те, что уже есть.</p>
+<pre tabindex="0" aria-label="Команда установки">base=https://yarotanko.github.io/copilot-rules
+for f in copilot-instructions.md skills/backlog/SKILL.md hooks/command_guard.py hooks/command-guard.json; do
+  if [ -e ~/.copilot/"$f" ]; then echo "пропущен, уже есть: $f"
+  else curl -fsSL --create-dirs -o ~/.copilot/"$f" "$base/$f" &amp;&amp; echo "установлен: $f"; fi
+done</pre>
+<div class="bar"><button class="main" data-cmd="all">Скопировать команду</button></div>
+<p class="soft">Если сеть не пускает, перенесите файлы по одному, как описано ниже. Файлы из папки Windows Copilot внутри WSL не видит.</p>
+</section>
 <section id="instructions" data-file="copilot-instructions.md">
 <h2>1. Личные инструкции</h2>
 <p>Как задавать вопросы, что нельзя делать без согласия и как записывать решения.</p>
-<p class="soft">Откройте файл командой в терминале VS Code (PowerShell), вставьте текст и сохраните. Папку VS Code создаст сам.</p>
-<div class="step"><code>code "$HOME\.copilot\copilot-instructions.md"</code><button data-cmd>Скопировать команду</button></div>
+<p class="soft">Откройте файл командой в терминале VS Code<span data-os="win"> (PowerShell)</span>, вставьте текст и сохраните.</p>
+<div class="step" data-os="win"><code>code "$HOME\.copilot\copilot-instructions.md"</code><button data-cmd>Скопировать команду</button></div>
+<div class="step" data-os="wsl"><code>mkdir -p ~/.copilot &amp;&amp; code ~/.copilot/copilot-instructions.md</code><button data-cmd>Скопировать команду</button></div>
 <div class="bar"><button class="main" data-copy>Скопировать файл</button><a data-raw>Скачать</a></div>
 <pre tabindex="0" aria-label="Текст copilot-instructions.md">Загрузка…</pre>
 </section>
 <section id="backlog" data-file="skills/backlog/SKILL.md">
 <h2>2. Скилл бэклога</h2>
 <p>После установки пишите в чате <code>/backlog</code> или «запиши в бэклог».</p>
-<div class="step"><code>code "$HOME\.copilot\skills\backlog\SKILL.md"</code><button data-cmd>Скопировать команду</button></div>
+<div class="step" data-os="win"><code>code "$HOME\.copilot\skills\backlog\SKILL.md"</code><button data-cmd>Скопировать команду</button></div>
+<div class="step" data-os="wsl"><code>mkdir -p ~/.copilot/skills/backlog &amp;&amp; code ~/.copilot/skills/backlog/SKILL.md</code><button data-cmd>Скопировать команду</button></div>
 <div class="bar"><button class="main" data-copy>Скопировать файл</button><a data-raw>Скачать</a></div>
 <pre tabindex="0" aria-label="Текст SKILL.md">Загрузка…</pre>
 </section>
-<section id="settings" data-file="settings-fragment.json">
+<section id="settings">
+<div data-os="win" data-file="settings-fragment.json">
 <h2>3. Подтверждение команд</h2>
 <p>Copilot спросит перед <code>git push</code>, <code>terraform apply</code>, <code>gh pr</code>, <code>curl</code> и любой командой <code>aws</code>, <code>az</code> или <code>kubectl</code>.</p>
 <ol>
@@ -71,19 +95,41 @@ footer{border-top:1px solid var(--line)}
 </ol>
 <div class="bar"><button class="main" data-copy="inner">Скопировать без внешних скобок</button><button data-copy>Скопировать целиком</button><a data-raw>Скачать</a></div>
 <pre tabindex="0" aria-label="Текст settings-fragment.json">Загрузка…</pre>
+</div>
+<div data-os="wsl">
+<h2>3. Подтверждение команд</h2>
+<p>Правила из настроек Windows на Copilot внутри WSL не действуют. Их заменяет hook: небольшой скрипт, который Copilot запускает перед каждой командой. Он спросит перед теми же командами: <code>git push</code>, <code>terraform apply</code>, <code>gh pr</code>, <code>curl</code>, <code>aws</code>, <code>az</code>, <code>kubectl</code>.</p>
+<p>Нужен <code>python3</code>. Без него Copilot будет отклонять все команды терминала. Проверьте: <code>python3 --version</code>.</p>
+<div data-file="hooks/command_guard.py">
+<h3>Сначала скрипт</h3>
+<p>Он решает, о какой команде спросить.</p>
+<div class="step"><code>mkdir -p ~/.copilot/hooks &amp;&amp; code ~/.copilot/hooks/command_guard.py</code><button data-cmd>Скопировать команду</button></div>
+<div class="bar"><button class="main" data-copy>Скопировать файл</button><a data-raw>Скачать</a></div>
+<pre tabindex="0" aria-label="Текст hooks/command_guard.py">Загрузка…</pre>
+</div>
+<div data-file="hooks/command-guard.json">
+<h3>Затем настройка</h3>
+<p>Она включает скрипт, поэтому добавляйте её второй.</p>
+<div class="step"><code>mkdir -p ~/.copilot/hooks &amp;&amp; code ~/.copilot/hooks/command-guard.json</code><button data-cmd>Скопировать команду</button></div>
+<div class="bar"><button class="main" data-copy>Скопировать файл</button><a data-raw>Скачать</a></div>
+<pre tabindex="0" aria-label="Текст hooks/command-guard.json">Загрузка…</pre>
+</div>
+</div>
 </section>
 <section id="check">
 <h2>Проверка</h2>
 <ol>
 <li>В чате выберите <b>Session Target → Copilot</b> и <b>Manual permissions</b>.</li>
 <li>Выполните <b>Chat: Open Customizations</b>. В списке должны быть инструкция и скилл <code>backlog</code>.</li>
+<li data-os="wsl">Там же на вкладке <b>Hooks</b> должен быть <code>preToolUse</code> без отметки <b>Won’t run</b>.</li>
 <li>В новом чате попросите выполнить <code>git push --dry-run</code>. Copilot должен спросить разрешения. Нажмите <b>Skip</b>.</li>
 </ol>
 <div class="note">
 <h2>Что учесть</h2>
 <ul>
-<li>Это предохранитель, а не песочница: содержимое скриптов Copilot не проверяет. Режим <b>Allow all</b> пропускает обычные подтверждения.</li>
-<li>Если в Session Target есть только <b>Local</b>, вставьте инструкции через <b>Open Customizations → Instructions</b>.</li>
+<li>Это предохранитель, а не песочница: содержимое скриптов Copilot не проверяет. <span data-os="win">Режим <b>Allow all</b> пропускает обычные подтверждения.</span><span data-os="wsl">В режиме <b>Autopilot</b> такие команды отклоняются без вопроса.</span></li>
+<li>Если в Session Target есть только <b>Local</b>, вставьте инструкции через <b>Open Customizations → Instructions</b>. <span data-os="wsl">Hook рассчитан только на режим <b>Copilot</b>.</span></li>
+<li data-os="wsl">Чтобы выключить hook, удалите <code>~/.copilot/hooks/command-guard.json</code>.</li>
 <li>Политики компании могут запретить часть настроек, а VDI может очищать профиль при выходе. Это лучше уточнить у IT.</li>
 </ul>
 </div>
@@ -102,7 +148,11 @@ const put=async t=>{
 const wire=(b,get)=>{const label=b.textContent;let timer;b.addEventListener('click',async()=>{
   const ok=await put(get());b.textContent=ok?'Скопировано':'Не вышло, выделите текст';status.textContent=b.textContent;
   clearTimeout(timer);timer=setTimeout(()=>{b.textContent=label;status.textContent=''},2000)})};
-for(const b of document.querySelectorAll('[data-cmd]'))wire(b,()=>b.previousElementSibling.textContent);
+for(const b of document.querySelectorAll('[data-cmd]'))wire(b,()=>b.dataset.cmd==='all'?document.querySelector('#all pre').textContent+'\n':b.previousElementSibling.textContent);
+const show=v=>{document.documentElement.dataset.show=v;document.getElementById('os-'+v).checked=true};
+let saved;try{saved=localStorage.getItem('os')}catch{}
+if(saved==='win'||saved==='wsl')show(saved);
+for(const i of document.querySelectorAll('[name=os]'))i.addEventListener('change',()=>{show(i.value);try{localStorage.setItem('os',i.value)}catch{}});
 for(const s of document.querySelectorAll('[data-file]')){
   const pre=s.querySelector('pre'),raw=s.querySelector('[data-raw]'),btns=[...s.querySelectorAll('[data-copy]')];
   raw.href=s.dataset.file;raw.download=s.dataset.file.split('/').pop();

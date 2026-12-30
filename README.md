@@ -1,8 +1,23 @@
 # Правила для GitHub Copilot в VS Code
 
-Личные инструкции, скилл бэклога и правила подтверждения команд для Windows.
+Личные инструкции, скилл бэклога и правила подтверждения команд для Windows и WSL.
 
 Страница с кнопками копирования: https://yarotanko.github.io/copilot-rules/
+
+## WSL
+
+Copilot работает внутри Linux и читает `~/.copilot` в WSL, а не папку Windows.
+
+| Файл | Куда положить |
+|---|---|
+| [copilot-instructions.md](copilot-instructions.md) | `~/.copilot/copilot-instructions.md` |
+| [skills/backlog/SKILL.md](skills/backlog/SKILL.md) | `~/.copilot/skills/backlog/SKILL.md` |
+| [hooks/command_guard.py](hooks/command_guard.py) | `~/.copilot/hooks/command_guard.py` |
+| [hooks/command-guard.json](hooks/command-guard.json) | `~/.copilot/hooks/command-guard.json` |
+
+Нужен `python3`. Без него hook отклоняет все команды терминала.
+
+## Windows
 
 | Файл | Куда положить |
 |---|---|
