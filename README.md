@@ -28,3 +28,9 @@ Copilot работает внутри Linux и читает `~/.copilot` в WSL,
 Страница читает эти же файлы, поэтому правка файла в репозитории обновляет и её.
 
 Правила подтверждения не заменяют песочницу и политики компании.
+
+## Предложить улучшение
+
+Дайте своему агенту [review-prompt.md](review-prompt.md) и файлы из этого репозитория, затем пришлите полезное через [форму](https://github.com/YaroTanko/copilot-rules/issues/new?template=suggestion.yml) или pull request. На странице есть кнопка, которая копирует задание сразу со всеми файлами.
+
+Have your agent review the files with [review-prompt.md](review-prompt.md), then send what is useful through the [form](https://github.com/YaroTanko/copilot-rules/issues/new?template=suggestion.yml) or a pull request.

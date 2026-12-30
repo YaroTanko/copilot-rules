@@ -1,0 +1,43 @@
+name: Suggestion / Предложение / Пропозиція
+description: One improvement to the rules, the skill or the hook
+title: "[Suggestion] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One suggestion per issue, in English, Russian or Ukrainian. Issues are public: no company names, internal addresses, personal data or secrets.
+        Одно предложение на issue. Issues видны всем: без названий компаний, внутренних адресов, личных данных и секретов.
+        Одна пропозиція на issue. Issues бачать усі: без назв компаній, внутрішніх адрес, особистих даних і секретів.
+  - type: dropdown
+    id: file
+    attributes:
+      label: File / Файл
+      options:
+        - copilot-instructions.md
+        - skills/backlog/SKILL.md
+        - hooks/command_guard.py
+        - hooks/command-guard.json
+        - settings-fragment.json
+        - Page / Страница / Сторінка
+        - New rule or skill / Новое правило или скилл / Нове правило або скіл
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Проблема
+      description: A concrete situation where the current text fails. / Конкретная ситуация, где текущий текст не работает. / Конкретна ситуація, де поточний текст не працює.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Change / Изменение / Зміна
+      description: The new text, ready to paste. / Новый текст, готовый к вставке. / Новий текст, готовий до вставки.
+    validations:
+      required: true
+  - type: textarea
+    id: checked
+    attributes:
+      label: How it was checked / Как проверено / Як перевірено
+      description: What was verified, and which agent reviewed it. / Что проверено и какой агент делал ревью. / Що перевірено і який агент робив рев’ю.

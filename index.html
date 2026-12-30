@@ -58,7 +58,7 @@ footer{border-top:1px solid var(--line)}
 <fieldset><legend data-t="t2">Где открыт проект</legend>
 <label for="os-wsl"><input type="radio" name="os" id="os-wsl" value="wsl" checked><span data-t="t3">В WSL</span></label>
 <label for="os-win"><input type="radio" name="os" id="os-win" value="win"><span data-t="t4">В Windows</span></label></fieldset>
-<nav><a href="#instructions" data-t="t5">1. Инструкции</a><a href="#backlog" data-t="t6">2. Бэклог</a><a href="#settings" data-t="t7">3. Подтверждение команд</a><a href="#check" data-t="t8">Проверка</a></nav>
+<nav><a href="#instructions" data-t="t5">1. Инструкции</a><a href="#backlog" data-t="t6">2. Бэклог</a><a href="#settings" data-t="t7">3. Подтверждение команд</a><a href="#check" data-t="t8">Проверка</a><a href="#review" data-t="r0">Предложить улучшение</a></nav>
 </header>
 <main>
 <div data-os="wsl"><p data-t="t9">В окне VS Code слева внизу должно быть написано <b>WSL</b>. Файлы лежат в домашней папке Linux: папку Windows Copilot внутри WSL не видит. Команды ниже только создают папку и открывают пустой файл, вставить текст нужно вручную.</p></div>
@@ -129,6 +129,18 @@ footer{border-top:1px solid var(--line)}
 </ul>
 </div>
 </section>
+<section id="review" data-file="review-prompt.md">
+<h2 data-t="r0">Предложить улучшение</h2>
+<p data-t="r1">Дайте правила на ревью своему агенту и пришлите предложение автору.</p>
+<ol>
+<li data-t="r2">Скопируйте задание. В него уже входят все пять файлов с этой страницы.</li>
+<li data-t="r3">Вставьте его в чат своего агента: Copilot, Claude, ChatGPT или другого. Он вернёт не больше пяти предложений.</li>
+<li data-t="r4">Проверьте ответ и отправьте полезное через <a href="https://github.com/YaroTanko/copilot-rules/issues/new?template=suggestion.yml">форму в GitHub</a>. Нужен аккаунт GitHub.</li>
+</ol>
+<p class="soft" data-t="r5">Предложения видны всем. Не указывайте названия компаний, внутренние адреса, личные данные и секреты.</p>
+<div class="bar"><button class="main" data-bundle disabled data-t="r6">Скопировать задание с файлами</button></div>
+<pre tabindex="0" aria-label="Текст review-prompt.md">Загрузка…</pre>
+</section>
 </main>
 <footer><p class="soft"><span data-t="t38">Исходники:</span> <a href="https://github.com/YaroTanko/copilot-rules">github.com/YaroTanko/copilot-rules</a>. <span data-t="t39">Сверено с документацией VS Code в декабре 2026 года.</span></p></footer>
 <div id="status" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
@@ -146,6 +158,13 @@ const L={
   "text": "Текст"
  },
  "en": {
+  "r0": "Suggest an improvement",
+  "r1": "Have your own agent review these rules and send the author a suggestion.",
+  "r2": "Copy the task. It already includes all five files from this page.",
+  "r3": "Paste it into a chat with your agent: Copilot, Claude, ChatGPT or another. It returns at most five suggestions.",
+  "r4": "Check the answer and send what is useful through the <a href=\"https://github.com/YaroTanko/copilot-rules/issues/new?template=suggestion.yml\">GitHub form<\/a>. You need a GitHub account.",
+  "r5": "Suggestions are public. Leave out company names, internal addresses, personal data and secrets.",
+  "r6": "Copy the task with files",
   "title": "Copilot rules",
   "desc": "Personal instructions, a backlog and command approval for GitHub Copilot in VS Code on Windows and in WSL.",
   "copied": "Copied",
@@ -195,6 +214,13 @@ const L={
   "t39": "Checked against the VS Code documentation in December 2026."
  },
  "uk": {
+  "r0": "Запропонувати покращення",
+  "r1": "Дайте правила на рев’ю своєму агенту й надішліть пропозицію автору.",
+  "r2": "Скопіюйте завдання. До нього вже входять усі п’ять файлів із цієї сторінки.",
+  "r3": "Вставте його в чат свого агента: Copilot, Claude, ChatGPT або іншого. Він поверне не більше п’яти пропозицій.",
+  "r4": "Перевірте відповідь і надішліть корисне через <a href=\"https://github.com/YaroTanko/copilot-rules/issues/new?template=suggestion.yml\">форму в GitHub<\/a>. Потрібен акаунт GitHub.",
+  "r5": "Пропозиції бачать усі. Не вказуйте назв компаній, внутрішніх адрес, особистих даних і секретів.",
+  "r6": "Скопіювати завдання з файлами",
   "title": "Правила для Copilot",
   "desc": "Особисті інструкції, беклог і підтвердження команд для GitHub Copilot у VS Code на Windows і у WSL.",
   "copied": "Скопійовано",
@@ -271,14 +297,21 @@ const show=v=>{document.documentElement.dataset.show=v;document.getElementById('
 let saved;try{saved=localStorage.getItem('os')}catch{}
 if(saved==='win'||saved==='wsl')show(saved);
 for(const i of document.querySelectorAll('[name=os]'))i.addEventListener('change',()=>{show(i.value);try{localStorage.setItem('os',i.value)}catch{}});
+const loads=[];
 for(const s of document.querySelectorAll('[data-file]')){
   const pre=s.querySelector('pre'),btns=[...s.querySelectorAll('[data-copy]')];
   for(const b of btns)b.disabled=true;
-  fetch(s.dataset.file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
-    delete pre.dataset.state;pre.textContent=t;
+  loads.push(fetch(s.dataset.file,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    delete pre.dataset.state;pre.textContent=t;s.fileText=t;
     for(const b of btns){b.disabled=false;wire(b,()=>b.dataset.copy==='inner'?t.trim().replace(/^\{\r?\n/,'').replace(/\r?\n\}$/,'')+'\n':t)}
-  }).catch(()=>{pre.dataset.state='error';pre.textContent=L[lang].error});
+  }).catch(()=>{pre.dataset.state='error';pre.textContent=L[lang].error}));
 }
+Promise.all(loads).then(()=>{
+  const all=[...document.querySelectorAll('[data-file]')],b=document.querySelector('[data-bundle]'),task=all.find(s=>s.id==='review');
+  if(all.some(s=>!s.fileText))return;
+  b.disabled=false;
+  wire(b,()=>task.fileText+all.filter(s=>s!==task).map(s=>`\n===== FILE: ${s.dataset.file} =====\n${s.fileText}`).join('')+'\n===== END OF FILES =====\n');
+});
 }
 </script>
 </body>
